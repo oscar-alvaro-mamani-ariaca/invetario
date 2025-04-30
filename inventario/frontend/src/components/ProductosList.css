@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Rajdhani:wght@500&display=swap');
+
+
+
+html, body {
+  background-color: rgb(239, 240, 240) !important;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Rajdhani', sans-serif;
+  color: #333;
+}
+.productos-list {
+  background: linear-gradient(135deg, #0f0f0f, #1a1a2e);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 25px #00ffe1;
+  color: #ffffff;
+  font-family: 'Orbitron', sans-serif;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.productos-list h3 {
+  color: #00ffe1;
+  text-shadow: 0 0 10px #00ffe1;
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(24, 131, 134, 0.8);
+  border: 1px solid #00ffe1;
+  box-shadow: 0 0 15px #00ffe1;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+thead {
+  background: linear-gradient(90deg, #1f1f1f, #2c2c4a);
+}
+
+th, td {
+  padding: 1.2rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(0, 255, 225, 0.2);
+}
+
+th {
+  color: #00ffe1;
+  text-shadow: 0 0 5px #00ffe1;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+td {
+  color: #e0e0e0;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.1rem;
+}
+
+/* Estilo especial para los nombres de productos */
+td:first-child {
+  color: #ff9efc;
+  text-shadow: 0 0 5px #ff9efc;
+  font-weight: bold;
+}
+
+/* Alternancia de colores en las filas */
+tbody tr:nth-child(even) {
+  background-color: rgba(30, 30, 50, 0.4);
+}
+
+tbody tr:hover {
+  background: rgba(25, 26, 25, 0.1);
+  transition: background 0.3s;
+}
+
+.stock-bajo {
+  color: #ff3860;
+  font-weight: bold;
+  animation: blink 1.5s infinite alternate;
+}
+
+@keyframes blink {
+  from { color: #ff3860; text-shadow: 0 0 5px #ff3860; }
+  to { color: #ff6b81; text-shadow: 0 0 10px #ff6b81; }
+}
+
+.btn-editar, .btn-eliminar {
+  padding: 0.6rem 1.2rem;
+  margin: 0 0.4rem;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.btn-editar {
+  background: #00d1b2;
+  color: #000;
+  box-shadow: 0 0 10px #00d1b2;
+}
+
+.btn-editar:hover {
+  background: #00ffe1;
+  box-shadow: 0 0 15px #00ffe1;
+  transform: translateY(-2px);
+}
+
+.btn-eliminar {
+  background: #ff3860;
+  color: #fff;
+  box-shadow: 0 0 10px #ff3860;
+}
+
+.btn-eliminar:hover {
+  background: #ff6b81;
+  box-shadow: 0 0 15px #ff6b81;
+  transform: translateY(-2px);
+}
+
+.edicion-form-container {
+  background: rgba(20, 20, 30, 0.9);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border-radius: 8px;
+  border: 1px solid #00ffe1;
+  box-shadow: 0 0 15px rgba(0, 255, 225, 0.5);
+}
+
+.edicion-form-container h4 {
+  color: #00ffe1;
+  text-align: center;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Animación de entrada para la tabla */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.productos-list {
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Muestra de productos con efecto de destello */
+@keyframes tableScan {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+table::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    transparent,
+    rgba(232, 236, 236, 0.1),
+    transparent
+  );
+  transform: rotate(30deg);
+  animation: tableScan 3s linear infinite;
+  pointer-events: none;
+}
