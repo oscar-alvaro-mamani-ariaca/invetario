@@ -188,6 +188,11 @@ button[type="submit"]:hover {
   box-shadow: 0 0 15px rgba(255, 56, 96, 0.5);
 }
 
+/* Botón secundario (Cancelar) *//* Botón secundario (Cancelar) */
+
+
+
+
 .btn-cancelar:hover {
   background: rgba(255, 107, 129, 0.9);
   box-shadow: 0 0 20px rgba(255, 56, 96, 0.7);
